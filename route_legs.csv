@@ -1,0 +1,35 @@
+route_id,leg,mode,description,minutes,line,from_stop,from_lat,from_lon,to_stop,to_lat,to_lon
+ARENA-WALK,1,walk,Walk to BCF Arena (2.0 km),26,,Fribourg gare,46.803149,7.151048,BCF Arena,46.817373,7.155541
+ARENA-BIKE,1,bike,Ride to BCF Arena (2.0 km),13,,Fribourg gare,46.803149,7.151048,BCF Arena,46.817373,7.155541
+ARENA-BUS,1,walk,"Walk to the stop Fribourg/Freiburg, Pl. Gare",2,,Fribourg gare,46.803149,7.151048,"Fribourg/Freiburg, Pl. Gare",46.802971,7.151587
+ARENA-BUS,2,wait,"Wait for Bus 1 (every 8 min, average wait)",4,Bus 1,"Fribourg/Freiburg, Pl. Gare",46.802971,7.151587,"Fribourg/Freiburg, Pl. Gare",46.802971,7.151587
+ARENA-BUS,3,bus,"Bus 1 to Fribourg, Stade-Patinoire",7,Bus 1,"Fribourg/Freiburg, Pl. Gare",46.802971,7.151587,"Fribourg, Stade-Patinoire",46.817266,7.154758
+ARENA-BUS,4,walk,Walk to BCF Arena,1,,"Fribourg, Stade-Patinoire",46.817266,7.154758,BCF Arena,46.817373,7.155541
+ARENA-TRAIN,1,walk,Walk to the platform,2,,Fribourg gare,46.803149,7.151048,Fribourg/Freiburg,46.803149,7.151048
+ARENA-TRAIN,2,wait,"Wait for Train S1 (every 30 min, average wait)",15,Train S1,Fribourg/Freiburg,46.803149,7.151048,Fribourg/Freiburg,46.803149,7.151048
+ARENA-TRAIN,3,train,Train S1 to Fribourg/Freiburg Poya,2,Train S1,Fribourg/Freiburg,46.803149,7.151048,Fribourg/Freiburg Poya,46.815581,7.156483
+ARENA-TRAIN,4,walk,Walk to BCF Arena,7,,Fribourg/Freiburg Poya,46.815581,7.156483,BCF Arena,46.817373,7.155541
+PER-WALK,1,walk,Walk to Université de Fribourg – Pérolles (1.4 km),19,,Fribourg gare,46.803149,7.151048,Université de Fribourg – Pérolles,46.792917,7.158841
+PER-BIKE,1,bike,Ride to Université de Fribourg – Pérolles (1.5 km),10,,Fribourg gare,46.803149,7.151048,Université de Fribourg – Pérolles,46.792917,7.158841
+PER-BUS,1,walk,"Walk to the stop Fribourg/Freiburg, gare rout.",2,,Fribourg gare,46.803149,7.151048,"Fribourg/Freiburg, gare rout.",46.803555,7.150338
+PER-BUS,2,wait,"Wait for Bus 1, 3 or 9 (every 4 min, average wait)",2,"Bus 1, 3 or 9","Fribourg/Freiburg, gare rout.",46.803555,7.150338,"Fribourg/Freiburg, gare rout.",46.803555,7.150338
+PER-BUS,3,bus,"Bus 1, 3 or 9 to Fribourg, Charmettes",3,"Bus 1, 3 or 9","Fribourg/Freiburg, gare rout.",46.803555,7.150338,"Fribourg, Charmettes",46.794608,7.1573
+PER-BUS,4,walk,Walk to Université de Fribourg – Pérolles,4,,"Fribourg, Charmettes",46.794608,7.1573,Université de Fribourg – Pérolles,46.792917,7.158841
+CATH-WALK,1,walk,Walk to Cathédrale Saint-Nicolas (1.1 km),15,,Fribourg gare,46.803149,7.151048,Cathédrale Saint-Nicolas,46.806174,7.163185
+CATH-BIKE,1,bike,Ride to Cathédrale Saint-Nicolas (1.2 km),10,,Fribourg gare,46.803149,7.151048,Cathédrale Saint-Nicolas,46.806174,7.163185
+CATH-BUS,1,walk,"Walk to the stop Fribourg/Freiburg, Pl. Gare",2,,Fribourg gare,46.803149,7.151048,"Fribourg/Freiburg, Pl. Gare",46.802971,7.151587
+CATH-BUS,2,wait,"Wait for Bus 1, 2 or 6 (every 3 min, average wait)",2,"Bus 1, 2 or 6","Fribourg/Freiburg, Pl. Gare",46.802971,7.151587,"Fribourg/Freiburg, Pl. Gare",46.802971,7.151587
+CATH-BUS,3,bus,"Bus 1, 2 or 6 to Fribourg, Tilleul/Cathédrale",3,"Bus 1, 2 or 6","Fribourg/Freiburg, Pl. Gare",46.802971,7.151587,"Fribourg, Tilleul/Cathédrale",46.806138,7.16145
+CATH-BUS,4,walk,Walk to Cathédrale Saint-Nicolas,2,,"Fribourg, Tilleul/Cathédrale",46.806138,7.16145,Cathédrale Saint-Nicolas,46.806174,7.163185
+HFR-WALK,1,walk,Walk to HFR Hôpital cantonal (1.4 km),18,,Fribourg gare,46.803149,7.151048,HFR Hôpital cantonal,46.801918,7.137948
+HFR-BIKE,1,bike,Ride to HFR Hôpital cantonal (1.4 km),12,,Fribourg gare,46.803149,7.151048,HFR Hôpital cantonal,46.801918,7.137948
+HFR-BUS,1,walk,"Walk to the stop Fribourg/Freiburg, gare rout.",2,,Fribourg gare,46.803149,7.151048,"Fribourg/Freiburg, gare rout.",46.803555,7.150338
+HFR-BUS,2,wait,"Wait for Bus 2, 6 or 11 (every 4 min, average wait)",2,"Bus 2, 6 or 11","Fribourg/Freiburg, gare rout.",46.803555,7.150338,"Fribourg/Freiburg, gare rout.",46.803555,7.150338
+HFR-BUS,3,bus,"Bus 2, 6 or 11 to Fribourg, Vignettaz-Daler",3,"Bus 2, 6 or 11","Fribourg/Freiburg, gare rout.",46.803555,7.150338,"Fribourg, Vignettaz-Daler",46.800351,7.140726
+HFR-BUS,4,walk,Walk to HFR Hôpital cantonal,8,,"Fribourg, Vignettaz-Daler",46.800351,7.140726,HFR Hôpital cantonal,46.801918,7.137948
+FORUM-WALK,1,walk,Walk to Forum Fribourg (2.8 km),37,,Fribourg gare,46.803149,7.151048,Forum Fribourg,46.824231,7.153309
+FORUM-BIKE,1,bike,Ride to Forum Fribourg (2.8 km),17,,Fribourg gare,46.803149,7.151048,Forum Fribourg,46.824231,7.153309
+FORUM-BUS,1,walk,"Walk to the stop Fribourg/Freiburg, Pl. Gare",2,,Fribourg gare,46.803149,7.151048,"Fribourg/Freiburg, Pl. Gare",46.802971,7.151587
+FORUM-BUS,2,wait,"Wait for Bus 1 (every 8 min, average wait)",4,Bus 1,"Fribourg/Freiburg, Pl. Gare",46.802971,7.151587,"Fribourg/Freiburg, Pl. Gare",46.802971,7.151587
+FORUM-BUS,3,bus,"Bus 1 to Granges-Paccot, Forum/casino",12,Bus 1,"Fribourg/Freiburg, Pl. Gare",46.802971,7.151587,"Granges-Paccot, Forum/casino",46.824267,7.152153
+FORUM-BUS,4,walk,Walk to Forum Fribourg,1,,"Granges-Paccot, Forum/casino",46.824267,7.152153,Forum Fribourg,46.824231,7.153309

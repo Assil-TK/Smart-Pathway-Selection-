@@ -1,0 +1,8 @@
+# local / generated files
+__pycache__/
+*.pyc
+.claude/
+*.zip
+# data saved by the app while people use it (download it from the app instead)
+greenery_ratings.csv
+evaluation/
