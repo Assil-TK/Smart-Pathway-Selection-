@@ -306,6 +306,7 @@ def load_ratings():
 
 ratings_df = load_ratings()
 routes_df = routes_df.copy()
+routes_df["greenery"] = routes_df["greenery"].astype(float)  # averages can be decimals (e.g. 6.5)
 if len(ratings_df):
     avg = ratings_df.groupby("route_id")["rating"].mean()
     rated = routes_df["route_id"].isin(avg.index)
