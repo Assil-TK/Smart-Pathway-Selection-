@@ -1,0 +1,7 @@
+timestamp,destination,modes,imp_time,imp_price,imp_greenery,imp_comfort,own_choice,recommended,match,understand,ease,fit,would_use,comment,model
+2026-12-13T13:38:51,Université de Fribourg – Pérolles,bus+walk,4,5,3,3,PER-WALK,PER-WALK,True,5,5,5,5,,Fuzzy logic model
+2026-12-13T20:41:00,BCF Arena,bus+train+walk,4,5,3,3,ARENA-BUS,ARENA-WALK,False,5,5,4,4,,Fuzzy logic model
+2026-12-13T20:44:41,BCF Arena,bus+train+bike+walk,5,3,3,3,ARENA-BIKE,ARENA-BIKE,True,4,5,5,5,,Fuzzy logic model
+2026-12-13T20:49:26,Université de Fribourg – Pérolles,bus+walk,2,5,3,4,PER-WALK,PER-WALK,True,5,3,4,3,,Fuzzy logic model
+2026-12-13T21:03:15,Université de Fribourg – Pérolles,bus+walk,5,3,2,4,PER-BUS,PER-BUS,True,5,5,5,5,nicee,Fuzzy logic model
+2026-12-13T21:54:32,HFR Hôpital cantonal,bus+bike+walk,3,4,5,3,HFR-BIKE,HFR-WALK,False,5,5,5,5,,Fuzzy logic model
