@@ -237,7 +237,7 @@ def score_routes(routes, prefs):
 if __name__ == "__main__":
     # Same check as the last cell of the notebook
     import pandas as pd
-    df = pd.read_csv("routes.csv")
+    df = pd.read_csv("data/routes.csv")
     prefs = {"time": 5, "price": 2, "greenery": 1, "comfort": 2}
     for dest, group in df.groupby("destination"):
         print(dest)

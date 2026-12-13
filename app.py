@@ -3,7 +3,8 @@ Smart Pathway Selection – Streamlit app (Person 3)
 
 Run:   py -3.13 -m streamlit run app.py
 
-Data:  routes.csv, route_legs.csv (collected by the team), route_points.csv (optional map paths)
+Data:  data/routes.csv, data/route_legs.csv (collected by the team), data/route_points.csv (map paths),
+       data/greenery_ratings.csv (team greenery ratings)
 Model: fuzzy_model.score_routes
 """
 
@@ -19,6 +20,7 @@ import pydeck as pdk
 import streamlit as st
 
 HERE = Path(__file__).parent
+DATA = HERE / "data"
 TEST_FILE = HERE / "evaluation" / "user_tests.csv"
 
 from fuzzy_model import score_routes
@@ -60,10 +62,10 @@ def rgb(c, a=None):
 # ───────────────────────── data ─────────────────────────
 @st.cache_data
 def load_data(stamp=None):  # stamp = file change times -> reload when a CSV changes
-    routes = pd.read_csv(HERE / "routes.csv")
-    legs = pd.read_csv(HERE / "route_legs.csv").fillna({"line": "", "description": ""})
+    routes = pd.read_csv(DATA / "routes.csv")
+    legs = pd.read_csv(DATA / "route_legs.csv").fillna({"line": "", "description": ""})
     # route_points.csv is optional: without it the map draws straight lines between the stops in route_legs.csv
-    pts_file = HERE / "route_points.csv"
+    pts_file = DATA / "route_points.csv"
     points = pd.read_csv(pts_file) if pts_file.exists() else pd.DataFrame(columns=["route_id", "leg", "order", "lat", "lon"])
     return routes, legs, points
 
@@ -286,15 +288,15 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-if not (HERE / "routes.csv").exists():
-    st.error("routes.csv not found. Run `py -3.13 build_data.py` first.")
+if not (DATA / "routes.csv").exists():
+    st.error("data/routes.csv not found.")
     st.stop()
 
 DATA_FILES = ["routes.csv", "route_legs.csv", "route_points.csv"]
-routes_df, legs_df, points_df = load_data(tuple((HERE / f).stat().st_mtime for f in DATA_FILES if (HERE / f).exists()))
+routes_df, legs_df, points_df = load_data(tuple((DATA / f).stat().st_mtime for f in DATA_FILES if (DATA / f).exists()))
 
 # ── greenery: team ratings (0-10) replace the value in routes.csv once someone has rated a route ──
-RATINGS_FILE = HERE / "greenery_ratings.csv"
+RATINGS_FILE = DATA / "greenery_ratings.csv"
 
 
 def load_ratings():
