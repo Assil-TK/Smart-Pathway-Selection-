@@ -13,6 +13,7 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")  # avoids "OpenBLAS memory al
 import math
 import re
 from datetime import datetime, time as dtime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import pandas as pd
@@ -43,7 +44,6 @@ CRITERIA = {
     "comfort": ("airline_seat_recline_normal", "Comfort", "Little walking and waiting, no transfers, low effort."),
 }
 IMPORTANCE = ["Not important", "Slightly", "Moderately", "Important", "Very important"]
-STEP_TITLES = ["Your journey", "Your priorities", "Compare routes", "Understand your match", "Your chosen route"]
 
 
 def icon(name, size=20, color=None):
@@ -68,6 +68,22 @@ def load_data(stamp=None):  # stamp = file change times -> reload when a CSV cha
     pts_file = DATA / "route_points.csv"
     points = pd.read_csv(pts_file) if pts_file.exists() else pd.DataFrame(columns=["route_id", "leg", "order", "lat", "lon"])
     return routes, legs, points
+
+
+# ───────────────────────── departure time ─────────────────────────
+# One simple list instead of hour/minute boxes: "Now", then every 15 minutes.
+DEPARTURE_OPTIONS = ["Now"] + [f"{h:02d}:{m:02d}" for h in range(5, 24) for m in (0, 15, 30, 45)]
+
+
+def departure_time(choice):
+    if choice == "Now":
+        try:
+            now = datetime.now(ZoneInfo("Europe/Zurich"))  # the online server runs in UTC
+        except Exception:
+            now = datetime.now()
+        return dtime(now.hour, now.minute)
+    h, m = map(int, choice.split(":"))
+    return dtime(h, m)
 
 
 # ───────────────────────── "your words" ─────────────────────────
@@ -327,14 +343,10 @@ ss.setdefault("test_mode", False)
 ss.setdefault("own_choice", None)
 ss.setdefault("test_saved", False)
 
-# header + progress (like the mockup: 01/05)
+# header
 left, right = st.columns([3, 1])
 left.markdown(f"### {icon('alt_route', 28, '#3B82F6')} Smart Pathway", unsafe_allow_html=True)
 right.markdown("<div style='text-align:right;padding-top:.9rem' class='eyebrow'>Fribourg</div>", unsafe_allow_html=True)
-if not ss.get("rate_mode"):
-    st.progress(ss.step / 5)
-    st.markdown(f"<div class='row eyebrow'><span>{STEP_TITLES[ss.step - 1]}</span><span>0{ss.step} / 05</span></div>",
-                unsafe_allow_html=True)
 
 with st.sidebar:
     st.markdown("**About this prototype**")
@@ -461,7 +473,9 @@ if ss.step == 1:
         if new_dest != ss.destination:
             ss.destination, ss.modes = new_dest, None
             st.rerun()
-        ss.departure = st.time_input(f"{mi('schedule')} Departure (today)", ss.departure)
+        ss.leave = st.selectbox(f"{mi('schedule')} Leave", DEPARTURE_OPTIONS,
+                                index=DEPARTURE_OPTIONS.index(ss.get("leave", "Now")))
+        ss.departure = departure_time(ss.leave)
 
     trip = trip_routes()
     available = [m for m in MAIN_MODES if m in set(trip["mode"])]
