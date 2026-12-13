@@ -5,7 +5,7 @@ The membership functions, the 12 IF-THEN rules, the importance weights, the
 min-clipping (Mamdani) and the centroid defuzzification are taken unchanged
 from the team notebook "Assil_Mercan_fuzzy_model.ipynb" (latest version: weight = (importance - 1) / 4,
 neutral score 50 when no rule fires).
-Added: 5 rules with two conditions joined by AND (minimum t-norm), see AND_RULES.
+Added: 5 trade-off rules with two conditions joined by AND (minimum t-norm), see AND_RULES.
 
 What was added for the app (Contract 2):
     score_routes(routes, prefs) -> list of results, best first, each with
@@ -66,16 +66,20 @@ RULES = [
     ("comfort", "High", "Very Good"), ("comfort", "Medium", "Fair"), ("comfort", "Low", "Poor"),
 ]
 
-# ───────────── 2b. extra rules with two conditions (AND = minimum t-norm) ─────────────
-# Added on top of the notebook: they express combinations people actually say, e.g.
-# "fast AND cheap is great", "a bit longer is fine if it is green".
-# Strength = min(membership A, membership B) x mean importance weight of the two criteria.
+# ───────────── 2b. trade-off rules with two conditions (AND = minimum t-norm) ─────────────
+# Added on top of the notebook. Each rule joins one good and one bad side of a route and
+# gives a middle output, e.g. "slow but free is still fair", "fast is worth paying for".
+# Why trade-offs: an AND rule with the SAME output as its single rules (e.g. Short AND Cheap
+# -> Very Good) can never be stronger than them, so under max aggregation it changes nothing
+# (our evaluation showed this). A trade-off rule has a different output, so it really counts.
+# Strength = min(membership A, membership B) x weight of the criterion that makes it acceptable
+# (the last element), so the rule counts as much as that advantage matters to the user.
 AND_RULES = [
-    (("time", "Short"), ("price", "Cheap"), "Very Good"),
-    (("price", "Cheap"), ("greenery", "High"), "Very Good"),
-    (("time", "Medium"), ("greenery", "High"), "Good"),
-    (("time", "Long"), ("comfort", "Low"), "Poor"),
-    (("time", "Long"), ("price", "Expensive"), "Poor"),
+    (("time", "Long"), ("price", "Cheap"), "Fair", "price"),          # slow but free
+    (("time", "Short"), ("price", "Expensive"), "Good", "time"),      # fast, worth paying for
+    (("time", "Long"), ("comfort", "High"), "Fair", "comfort"),       # slow but comfortable
+    (("price", "Expensive"), ("comfort", "High"), "Good", "comfort"), # you pay, but it is comfortable
+    (("time", "Short"), ("comfort", "Low"), "Fair", "time"),          # fast but uncomfortable
 ]
 
 COLUMNS = {"time": "time_min", "price": "price_chf", "greenery": "greenery", "comfort": "comfort"}
@@ -122,8 +126,8 @@ def evaluate(route, prefs):
         strength = memberships[c][term] * weight(prefs[c])
         fired.append({"criterion": c, "term": term, "output": out, "strength": strength,
                       "text": f"IF {c} is {term} THEN quality is {out}"})
-    for (c1, t1), (c2, t2), out in AND_RULES:
-        strength = min(memberships[c1][t1], memberships[c2][t2]) * (weight(prefs[c1]) + weight(prefs[c2])) / 2
+    for (c1, t1), (c2, t2), out, wc in AND_RULES:
+        strength = min(memberships[c1][t1], memberships[c2][t2]) * weight(prefs[wc])
         fired.append({"criterion": None, "term": None, "output": out, "strength": strength,
                       "text": f"IF {c1} is {t1} AND {c2} is {t2} THEN quality is {out}"})
 

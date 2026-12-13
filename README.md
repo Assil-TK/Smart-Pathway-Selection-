@@ -17,7 +17,7 @@ Then open http://localhost:8501 (stop with Ctrl+C).
 | File | What |
 |---|---|
 | `app.py` | The app (screens, map, explanations, user-test mode) |
-| `fuzzy_model.py` | Fuzzy model: notebook logic (12 rules) + 5 AND rules |
+| `fuzzy_model.py` | Fuzzy model: notebook logic (12 rules) + 5 trade-off AND rules |
 | `routes.csv` | One row per way to travel – what the fuzzy model scores |
 | `route_legs.csv` | The parts of each route (walk / wait / bus / train / bike) with stop coordinates |
 | `route_points.csv` | Optional: detailed paths for the map. Without it the map draws straight lines between stops |
