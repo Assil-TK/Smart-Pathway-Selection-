@@ -626,7 +626,7 @@ elif ss.step == 4:
 
     if res.get("rules"):  # fuzzy model: show how the score was reached
         with st.expander("How the fuzzy model decided", icon=mi("psychology")):
-            st.caption("Each rule fires with strength = membership degree × your importance weight (1→0.2 … 5→1.0). "
+            st.caption("Each rule fires with strength = membership degree × your importance weight ((importance − 1) / 4: 1→0 … 5→1.0). "
                        "Per output term the strongest rule counts (max); the output sets are cut at that height "
                        "and combined, and the centre of the area (centroid) is the score.")
             out_colors = {"Very Good": "#0F766E", "Good": "#10B981", "Fair": "#F59E0B", "Poor": "#DC2626"}

@@ -3,7 +3,8 @@ Fuzzy logic model for Smart Pathway Selection (Person 2 – Assil & Mercan).
 
 The membership functions, the 12 IF-THEN rules, the importance weights, the
 min-clipping (Mamdani) and the centroid defuzzification are taken unchanged
-from the team notebook "Assil_Mercan.ipynb".
+from the team notebook "Assil_Mercan_fuzzy_model.ipynb" (latest version: weight = (importance - 1) / 4,
+neutral score 50 when no rule fires).
 Added: 5 rules with two conditions joined by AND (minimum t-norm), see AND_RULES.
 
 What was added for the app (Contract 2):
@@ -99,8 +100,9 @@ GOODNESS = {"Short": 1, "Cheap": 1, "High": 1, "Medium": 0.5, "Moderate": 0.5,
 
 
 def weight(importance):
-    """Importance 1-5 -> weight 0.2-1.0 (as in the notebook: prefs / 5)."""
-    return int(importance) / 5
+    """Importance 1-5 -> weight 0.0-1.0, as in the notebook: (importance - 1) / 4.
+    1 = not important = no effect, 5 = full effect."""
+    return (int(importance) - 1) / 4
 
 
 def fuzzify(criterion, value):
@@ -134,7 +136,8 @@ def evaluate(route, prefs):
         combined = np.fmax(combined, np.fmin(activation[q], mf))
 
     # Step 5: centroid
-    score = float(fuzz.defuzz(x_quality, combined, "centroid")) if combined.sum() > 0 else 0.0
+    # Edge case from the notebook: no rule fires (e.g. every importance is 1) -> neutral score 50
+    score = float(fuzz.defuzz(x_quality, combined, "centroid")) if combined.sum() > 0 else 50.0
     return score, memberships, fired, activation
 
 
@@ -144,6 +147,8 @@ def label(score):
 
 
 def _explanation(fired, prefs):
+    if all(int(prefs[c]) == 1 for c in CRITERIA):  # same message as the notebook
+        return "No criterion is important to you, so all routes are equal."
     fired = [r for r in fired if r["criterion"]]  # explanations use the one-criterion rules
     good = sorted((r for r in fired if r["output"] in ("Very Good", "Good") and r["strength"] >= 0.2),
                   key=lambda r: r["strength"], reverse=True)
