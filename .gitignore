@@ -4,4 +4,4 @@ __pycache__/
 .claude/
 *.zip
 # test answers saved by the app (download them from the app)
-evaluation/
+evaluation/user_tests.csv

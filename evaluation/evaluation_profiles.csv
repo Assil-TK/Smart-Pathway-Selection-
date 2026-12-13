@@ -1,0 +1,41 @@
+bike,profile,destination,app #1,fastest,gap,different,clear
+yes,Rushed student,BCF Arena,bike,bike,0.0,False,False
+yes,Rushed student,Université de Fribourg – Pérolles,bike,bike,0.0,False,False
+yes,Rushed student,Cathédrale Saint-Nicolas,bike,bus,15.8,True,True
+yes,Rushed student,HFR Hôpital cantonal,bike,bike,0.0,False,False
+yes,Rushed student,Forum Fribourg,bike,bike,0.0,False,False
+yes,Budget student,BCF Arena,bike,bike,0.0,False,False
+yes,Budget student,Université de Fribourg – Pérolles,bike,bike,0.0,False,False
+yes,Budget student,Cathédrale Saint-Nicolas,bike,bus,33.6,True,True
+yes,Budget student,HFR Hôpital cantonal,bike,bike,0.0,False,False
+yes,Budget student,Forum Fribourg,bike,bike,0.0,False,False
+yes,Comfort lover,BCF Arena,bike,bike,0.0,False,False
+yes,Comfort lover,Université de Fribourg – Pérolles,bus,bike,5.5,True,True
+yes,Comfort lover,Cathédrale Saint-Nicolas,bus,bus,0.0,False,False
+yes,Comfort lover,HFR Hôpital cantonal,bike,bike,0.0,False,False
+yes,Comfort lover,Forum Fribourg,bus,bike,4.2,True,False
+yes,Nature lover,BCF Arena,bike,bike,0.0,False,False
+yes,Nature lover,Université de Fribourg – Pérolles,walk,bike,1.2,True,False
+yes,Nature lover,Cathédrale Saint-Nicolas,walk,bus,0.2,True,False
+yes,Nature lover,HFR Hôpital cantonal,walk,bike,0.5,True,False
+yes,Nature lover,Forum Fribourg,bus,bike,13.4,True,True
+no,Rushed student,BCF Arena,bus,bus,0.0,False,False
+no,Rushed student,Université de Fribourg – Pérolles,bus,bus,0.0,False,False
+no,Rushed student,Cathédrale Saint-Nicolas,walk,bus,3.3,True,False
+no,Rushed student,HFR Hôpital cantonal,walk,bus,16.2,True,True
+no,Rushed student,Forum Fribourg,bus,bus,0.0,False,False
+no,Budget student,BCF Arena,walk,bus,29.7,True,True
+no,Budget student,Université de Fribourg – Pérolles,walk,bus,30.9,True,True
+no,Budget student,Cathédrale Saint-Nicolas,walk,bus,33.1,True,True
+no,Budget student,HFR Hôpital cantonal,walk,bus,35.3,True,True
+no,Budget student,Forum Fribourg,walk,bus,29.5,True,True
+no,Comfort lover,BCF Arena,bus,bus,0.0,False,False
+no,Comfort lover,Université de Fribourg – Pérolles,bus,bus,0.0,False,False
+no,Comfort lover,Cathédrale Saint-Nicolas,bus,bus,0.0,False,False
+no,Comfort lover,HFR Hôpital cantonal,bus,bus,0.0,False,False
+no,Comfort lover,Forum Fribourg,bus,bus,0.0,False,False
+no,Nature lover,BCF Arena,walk,bus,20.5,True,True
+no,Nature lover,Université de Fribourg – Pérolles,walk,bus,-0.2,True,False
+no,Nature lover,Cathédrale Saint-Nicolas,walk,bus,0.2,True,False
+no,Nature lover,HFR Hôpital cantonal,walk,bus,1.4,True,False
+no,Nature lover,Forum Fribourg,bus,bus,0.0,False,False
