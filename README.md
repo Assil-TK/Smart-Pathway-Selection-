@@ -167,7 +167,7 @@ The evaluation is in `evaluation/evaluation.ipynb`. It checks the model itself a
 | Profiles vs fastest route | 4 typical users (rushed, budget, comfort lover, nature lover) × 5 destinations, with and without a bike: is the best route always the fastest? | **19 of 40** recommendations differ from the fastest route (11 clearly, ≥ 5 points) |
 | AND rules | Do they change the scores? | Yes, up to 17 points. Our first AND rules (*Short AND Cheap → Very Good*) changed nothing: under max aggregation an AND rule with the same output as its single rules is never stronger. So we replaced them with trade-off rules |
 | Centroid limit | Can a route that is better on every criterion score lower? | Sometimes, by a little: a known effect of the centroid (1,048 cases with the 12 rules, 889 with the AND rules) |
-| User test | Does the app pick the route people would choose themselves? Is it understandable, easy, a good fit, would they use it (1–5)? | 5 testers: **3 of 5** matched their own choice. Understandable **4.8**, easy to use 4.6, fits me 4.6, would use 4.4 (out of 5). The 2 mismatches: the app suggested walking (free / greener, as the tester's priorities said), the tester chose a faster option |
+| User test | Does the app pick the route people would choose themselves? Is it understandable, easy, a good fit, would they use it (1–5)? | 23 testers: **15 of 23** (65%) matched their own choice, and in 22 of 23 their choice was the app's 1st or 2nd suggestion. Understandable **4.9**, easy to use 4.8, fits me 4.7, would use 4.6 (out of 5). Of the 8 mismatches, 4 were close calls (within 5 points) and 3 times the app suggested walking because price mattered, while the tester took a faster option |
 
 ### User test mode
 
