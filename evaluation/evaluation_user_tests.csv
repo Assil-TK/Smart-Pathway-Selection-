@@ -1,24 +1,24 @@
-timestamp,destination,modes,imp_time,imp_price,imp_greenery,imp_comfort,own_choice,recommended,match,understand,ease,fit,would_use,comment,model
-2026-12-13T20:41:00,BCF Arena,bus+train+walk,4,5,3,3,ARENA-BUS,ARENA-WALK,False,5,5,4,4,,Fuzzy logic model
-2026-12-13T20:44:41,BCF Arena,bus+train+bike+walk,5,3,3,3,ARENA-BIKE,ARENA-BIKE,True,4,5,5,5,,Fuzzy logic model
-2026-12-13T20:49:26,Université de Fribourg – Pérolles,bus+walk,2,5,3,4,PER-WALK,PER-WALK,True,5,3,4,3,,Fuzzy logic model
-2026-12-13T21:03:15,Université de Fribourg – Pérolles,bus+walk,5,3,2,4,PER-BUS,PER-BUS,True,5,5,5,5,nicee,Fuzzy logic model
-2026-12-13T21:54:32,HFR Hôpital cantonal,bus+bike+walk,3,4,5,3,HFR-BIKE,HFR-WALK,False,5,5,5,5,,Fuzzy logic model
-2026-12-13T22:04:09,Université de Fribourg – Pérolles,bus+walk,4,4,4,5,PER-BUS,PER-BUS,True,5,5,5,5,good it muches too ,Fuzzy logic model
-2026-12-13T22:05:25,Cathédrale Saint-Nicolas,bus+bike+walk,5,3,4,3,CATH-BUS,CATH-BUS,True,5,5,5,5,,Fuzzy logic model
-2026-12-13T22:26:31,Université de Fribourg – Pérolles,bus+walk,5,5,3,3,PER-WALK,PER-WALK,True,5,5,3,4,,Fuzzy logic model
-2026-12-13T22:32:14,Forum Fribourg,bus+walk,4,5,4,3,FORUM-BUS,FORUM-WALK,False,5,5,5,3,,Fuzzy logic model
-2026-12-13T22:33:50,Cathédrale Saint-Nicolas,bus+walk,2,5,4,3,CATH-WALK,CATH-WALK,True,4,5,4,4,,Fuzzy logic model
-2026-12-13T22:35:12,HFR Hôpital cantonal,bus+walk,5,5,2,3,HFR-WALK,HFR-WALK,True,5,5,5,4,,Fuzzy logic model
-2026-12-13T22:51:22,Université de Fribourg – Pérolles,bus+walk,3,2,2,4,PER-WALK,PER-BUS,False,5,5,4,5,,Fuzzy logic model
-2026-12-13T22:53:04,HFR Hôpital cantonal,bus+bike+walk,5,3,3,4,HFR-BIKE,HFR-BUS,False,5,5,5,5,,Fuzzy logic model
-2026-12-13T22:54:03,Forum Fribourg,bus+bike+walk,2,4,4,5,FORUM-BUS,FORUM-BIKE,False,5,5,4,5,,Fuzzy logic model
-2026-12-13T23:02:51,Université de Fribourg – Pérolles,bus+walk,5,4,1,3,PER-BUS,PER-WALK,False,5,5,5,5,,Fuzzy logic model
-2026-12-13T23:06:38,Cathédrale Saint-Nicolas,bike+walk,5,1,4,3,CATH-BIKE,CATH-BIKE,True,5,4,5,5,I see the vision! This is a cool idea,Fuzzy logic model
-2026-12-13T23:13:21,Forum Fribourg,bus+bike+walk,1,2,5,4,FORUM-BUS,FORUM-BUS,True,5,4,5,5,"Very useful, would definitely use an app that gives me more ways to filter and select how I get places",Fuzzy logic model
-2026-12-13T23:16:57,HFR Hôpital cantonal,bus,5,1,1,1,HFR-BUS,HFR-BUS,True,5,5,5,4,,Fuzzy logic model
-2026-12-13T23:24:11,BCF Arena,bus+train+bike,1,5,5,3,ARENA-BIKE,ARENA-BIKE,True,5,5,5,5,As a nature lover 🍃 I wish navigation apps would add the greenery filter,Fuzzy logic model
-2026-12-13T23:26:00,Université de Fribourg – Pérolles,bus+bike+walk,5,1,1,4,PER-BIKE,PER-BUS,False,5,5,5,4,,Fuzzy logic model
-2026-12-13T23:28:02,Université de Fribourg – Pérolles,bus,5,3,1,5,PER-BUS,PER-BUS,True,4,5,5,5,,Fuzzy logic model
-2026-12-13T23:32:03,HFR Hôpital cantonal,bike+walk,3,3,4,3,HFR-WALK,HFR-WALK,True,5,5,5,5,The perfect recommendation for my preferences! 10/10,Fuzzy logic model
-2026-12-13T23:35:23,Université de Fribourg – Pérolles,bus+bike,5,4,3,3,PER-BIKE,PER-BIKE,True,5,5,5,5,Very useful! I love it 🥰 ,Fuzzy logic model
+destination,modes,imp_time,imp_price,imp_greenery,imp_comfort,own_choice,recommended,match,understand,ease,fit,would_use,comment,model
+BCF Arena,bus+train+walk,4,5,3,3,ARENA-BUS,ARENA-WALK,False,5,5,4,4,,Fuzzy logic model
+BCF Arena,bus+train+bike+walk,5,3,3,3,ARENA-BIKE,ARENA-BIKE,True,4,5,5,5,,Fuzzy logic model
+Université de Fribourg – Pérolles,bus+walk,2,5,3,4,PER-WALK,PER-WALK,True,5,3,4,3,,Fuzzy logic model
+Université de Fribourg – Pérolles,bus+walk,5,3,2,4,PER-BUS,PER-BUS,True,5,5,5,5,nicee,Fuzzy logic model
+HFR Hôpital cantonal,bus+bike+walk,3,4,5,3,HFR-BIKE,HFR-WALK,False,5,5,5,5,,Fuzzy logic model
+Université de Fribourg – Pérolles,bus+walk,4,4,4,5,PER-BUS,PER-BUS,True,5,5,5,5,good it muches too ,Fuzzy logic model
+Cathédrale Saint-Nicolas,bus+bike+walk,5,3,4,3,CATH-BUS,CATH-BUS,True,5,5,5,5,,Fuzzy logic model
+Université de Fribourg – Pérolles,bus+walk,5,5,3,3,PER-WALK,PER-WALK,True,5,5,3,4,,Fuzzy logic model
+Forum Fribourg,bus+walk,4,5,4,3,FORUM-BUS,FORUM-WALK,False,5,5,5,3,,Fuzzy logic model
+Cathédrale Saint-Nicolas,bus+walk,2,5,4,3,CATH-WALK,CATH-WALK,True,4,5,4,4,,Fuzzy logic model
+HFR Hôpital cantonal,bus+walk,5,5,2,3,HFR-WALK,HFR-WALK,True,5,5,5,4,,Fuzzy logic model
+Université de Fribourg – Pérolles,bus+walk,3,2,2,4,PER-WALK,PER-BUS,False,5,5,4,5,,Fuzzy logic model
+HFR Hôpital cantonal,bus+bike+walk,5,3,3,4,HFR-BIKE,HFR-BUS,False,5,5,5,5,,Fuzzy logic model
+Forum Fribourg,bus+bike+walk,2,4,4,5,FORUM-BUS,FORUM-BIKE,False,5,5,4,5,,Fuzzy logic model
+Université de Fribourg – Pérolles,bus+walk,5,4,1,3,PER-BUS,PER-WALK,False,5,5,5,5,,Fuzzy logic model
+Cathédrale Saint-Nicolas,bike+walk,5,1,4,3,CATH-BIKE,CATH-BIKE,True,5,4,5,5,I see the vision! This is a cool idea,Fuzzy logic model
+Forum Fribourg,bus+bike+walk,1,2,5,4,FORUM-BUS,FORUM-BUS,True,5,4,5,5,"Very useful, would definitely use an app that gives me more ways to filter and select how I get places",Fuzzy logic model
+HFR Hôpital cantonal,bus,5,1,1,1,HFR-BUS,HFR-BUS,True,5,5,5,4,,Fuzzy logic model
+BCF Arena,bus+train+bike,1,5,5,3,ARENA-BIKE,ARENA-BIKE,True,5,5,5,5,As a nature lover 🍃 I wish navigation apps would add the greenery filter,Fuzzy logic model
+Université de Fribourg – Pérolles,bus+bike+walk,5,1,1,4,PER-BIKE,PER-BUS,False,5,5,5,4,,Fuzzy logic model
+Université de Fribourg – Pérolles,bus,5,3,1,5,PER-BUS,PER-BUS,True,4,5,5,5,,Fuzzy logic model
+HFR Hôpital cantonal,bike+walk,3,3,4,3,HFR-WALK,HFR-WALK,True,5,5,5,5,The perfect recommendation for my preferences! 10/10,Fuzzy logic model
+Université de Fribourg – Pérolles,bus+bike,5,4,3,3,PER-BIKE,PER-BIKE,True,5,5,5,5,Very useful! I love it 🥰 ,Fuzzy logic model
