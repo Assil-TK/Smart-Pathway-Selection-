@@ -13,7 +13,6 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")  # avoids "OpenBLAS memory al
 import math
 import re
 from datetime import datetime, time as dtime, timedelta
-from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import pandas as pd
@@ -71,17 +70,13 @@ def load_data(stamp=None):  # stamp = file change times -> reload when a CSV cha
 
 
 # ───────────────────────── departure time ─────────────────────────
-# One simple list instead of hour/minute boxes: "Now", then every 15 minutes.
-DEPARTURE_OPTIONS = ["Now"] + [f"{h:02d}:{m:02d}" for h in range(5, 24) for m in (0, 15, 30, 45)]
+# One simple list instead of hour/minute boxes: every 15 minutes, 10:00 by default
+# (our timetable data is for a weekday at 10:00).
+DEPARTURE_OPTIONS = [f"{h:02d}:{m:02d}" for h in range(5, 24) for m in (0, 15, 30, 45)]
+DEFAULT_DEPARTURE = "10:00"
 
 
 def departure_time(choice):
-    if choice == "Now":
-        try:
-            now = datetime.now(ZoneInfo("Europe/Zurich"))  # the online server runs in UTC
-        except Exception:
-            now = datetime.now()
-        return dtime(now.hour, now.minute)
     h, m = map(int, choice.split(":"))
     return dtime(h, m)
 
@@ -343,6 +338,15 @@ ss.setdefault("test_mode", False)
 ss.setdefault("own_choice", None)
 ss.setdefault("test_saved", False)
 
+# link straight to a mode, e.g. for the live demo: ?mode=test or ?mode=rate
+if not ss.get("mode_from_link_done"):
+    ss.mode_from_link_done = True
+    link_mode = st.query_params.get("mode", "")
+    if link_mode == "test":
+        ss.test_mode = True
+    elif link_mode == "rate":
+        ss.rate_mode = True
+
 # header
 left, right = st.columns([3, 1])
 left.markdown(f"### {icon('alt_route', 28, '#3B82F6')} Smart Pathway", unsafe_allow_html=True)
@@ -474,7 +478,7 @@ if ss.step == 1:
             ss.destination, ss.modes = new_dest, None
             st.rerun()
         ss.leave = st.selectbox(f"{mi('schedule')} Leave", DEPARTURE_OPTIONS,
-                                index=DEPARTURE_OPTIONS.index(ss.get("leave", "Now")))
+                                index=DEPARTURE_OPTIONS.index(ss.get("leave", DEFAULT_DEPARTURE)))
         ss.departure = departure_time(ss.leave)
 
     trip = trip_routes()
